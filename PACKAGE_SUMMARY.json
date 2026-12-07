@@ -1,0 +1,13 @@
+{
+  "package": "Explainable AI-Guided Assessment of Printability in Acellular Alginate-Hyaluronic Acid Inks: A Validation-Focused Reanalysis",
+  "version": "1.0.2",
+  "canonical_entry_point": "run_full_analysis.py",
+  "canonical_notebook": "notebooks/00_master_analysis.ipynb",
+  "validation_scope": "Preflight, syntax validation, stored-result numerical checks, output consolidation, and targeted XAI and reconciliation audits. Full model refitting and notebook execution were not repeated for this package check.",
+  "numerical_checks_on_stored_results": {
+    "passed": 50,
+    "total": 50
+  },
+  "source_data_and_retrospective_input": "Unchanged",
+  "optional_provenance_pdf": "Not included; optional verification requires local publisher Supporting Information PDF."
+}

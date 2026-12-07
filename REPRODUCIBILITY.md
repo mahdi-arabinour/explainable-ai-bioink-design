@@ -1,0 +1,15 @@
+# Reproducibility and interpretation boundaries
+
+The source-derived datasets contain 40 Pr, 43 SR, 40 Qm and 96 AF observations. Five prespecified algorithms are compared: ordinary least-squares linear regression, RBF-SVR (C=10, epsilon=0.05), random forest (300 trees, min_samples_leaf=2, max_depth=None), gradient boosting (200 estimators, learning_rate=0.05, max_depth=2) and XGBoost (200 estimators, learning_rate=0.05, max_depth=2, subsample=0.9, colsample_bytree=0.9). Random seed 42 is used where applicable. The pinned dependencies are listed in requirements.txt and environment.yml. No hyperparameter grid search is performed for the nested validation.
+
+## Validation
+
+Outer five-fold validation is repeated 20 times. Each inner five-fold procedure selects the algorithm and feature set by pooled RMSE, with MAE as tie-breaker; the untouched outer fold is used for evaluation. For formulation-level transfer, nested leave-one-formulation-out (LOFO) selection and testing hold out entire formulations. The mean of 100 outer-fold R2 scores and the complementary repeat-pooled R2 values are reported separately. Repeated CV estimates within-domain interpolation, not independent formulation transfer. The evaluation-stage formulation-block bootstrap resamples eight held-out blocks 10,000 times using fixed outer predictions; it does not include training or selection uncertainty.
+
+## Interpretation and candidate screening
+
+Held-out permutation importance uses five repetitions of five-fold CV and ten permutations per held-out fold. SHAP is a separate descriptive analysis of full-data reference-model refits, with a fixed explainer seed. Neither attribution method establishes causality. Pressure-to-polymer descriptors have compound units; the applied-pressure/yield-stress sensitivity is dimensionless but is not an exact nozzle-wall shear-stress estimate. Simple AF and Qm controls and matched outer-partition contrasts quantify the predictive value of multivariable models. The core-versus-engineered analysis is distinct from nested performance; two comparisons change algorithms as well as representation.
+
+The primary measured-domain screen retains 14 of 34 jointly observed formulation-pressure conditions, using measured Pr 0.95–1.05 and at least one measured AF 1.00–1.25. Relaxing Pr to 0.90–1.10 yields 21 conditions. The primary set is not ranked. The separate 17-condition retrospective refit bootstrap uses 1,000 formulation-cluster replicates to quantify rank sensitivity, not independent prediction uncertainty or future experimental success. The fixed list is the only archived input used by the canonical analysis. The manuscript does not establish a new experimentally validated optimum or cell-laden performance.
+
+The source provenance audit can be reproduced with the optional publisher Supporting Information PDF. It compares parsed numeric source-table entries and missing-value positions with the curated data. The reported source audit covered 187 rows and 1,522 numeric entries, with no detected numeric discrepancy. See `data/source/SOURCE_DATA.md` and Supporting Information Table S21.
